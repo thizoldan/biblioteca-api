@@ -1,0 +1,43 @@
+@Biblioteca.Api_HostAddress = http://localhost:8080
+
+GET {{Biblioteca.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{Biblioteca.Api_HostAddress}}/info
+Accept: application/json
+
+###
+
+POST {{Biblioteca.Api_HostAddress}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "Clean Architecture"
+}
+
+###
+
+POST {{Biblioteca.Api_HostAddress}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Thiago"
+}
+
+###
+
+POST {{Biblioteca.Api_HostAddress}}/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": "00000000-0000-0000-0000-000000000000",
+  "usuarioId": "00000000-0000-0000-0000-000000000000"
+}
+
+###
+
+POST {{Biblioteca.Api_HostAddress}}/emprestimos/00000000-0000-0000-0000-000000000000/devolucao
+
+###
