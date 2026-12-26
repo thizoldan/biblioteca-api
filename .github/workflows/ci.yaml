@@ -20,5 +20,6 @@ jobs:
       - name: Testes
         run: dotnet test
 
+
       - name: Docker Build
         run: docker build -t biblioteca-api:ci .
