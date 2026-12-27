@@ -20,5 +20,12 @@ namespace Biblioteca.Api.Controllers
             await _livros.AdicionarAsync(livro);
             return CreatedAtAction(nameof(Criar), new { id = livro.Id }, livro);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Listar()
+        {
+            var livros = await _livros.ListarAsync();
+            return Ok(livros);
+        }
     }
 }
