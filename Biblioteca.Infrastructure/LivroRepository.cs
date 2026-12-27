@@ -24,6 +24,14 @@ namespace Biblioteca.Infrastructure
             return registro is null ? null : Livro.Reconstituir(registro.Id, registro.Titulo, registro.Emprestado);
         }
 
+        public async Task<IEnumerable<Livro>> ListarAsync()
+        {
+            using var connection = _factory.CreateConnection();
+            const string sql = "SELECT id AS Id, titulo AS Titulo, emprestado AS Emprestado FROM livros";
+            var registros = await connection.QueryAsync<LivroRegistro>(sql);
+            return registros.Select(r => Livro.Reconstituir(r.Id, r.Titulo, r.Emprestado));
+        }
+
         public async Task AtualizarAsync(Livro livro)
         {
             using var connection = _factory.CreateConnection();
